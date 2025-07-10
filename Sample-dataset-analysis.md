@@ -4,7 +4,7 @@ Below are details about the datasets to store in seis-lab-data catalog. These we
 
 The information provided by the client is implicitly defining some of the required properties that a survey-related record instance should have. It seems a possible dataset schema could include
 
-```
+```python
 class Dataset:
     acronym: str
     domain_type: DatasetDomain

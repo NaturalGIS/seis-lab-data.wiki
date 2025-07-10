@@ -2,8 +2,20 @@ Below are details about the datasets to store in seis-lab-data catalog. These we
 
 ## Dataset schema considerations
 
-The information provided by the client is implicitly defining some of the required properties that a both a survey and a survey-related record
-instances should have.
+The information provided by the client is implicitly defining some of the required properties that a survey-related record instance should have. Morevoer, the grouping of labels seems to hint at a way to uniquely identify datasets, with a possible identifier being made of
+
+```
+{acronym}_{domain}_{category}_{stage}_{hierarchy}
+```
+
+with examples being:
+
+```
+mbes-bathy_geophysical_bathymetry_raw-data_primary
+mbes-bsk_geophysical_backscatter_qc-data_secondary
+```
+
+
 
 ### Domain types
 
@@ -13,17 +25,17 @@ According to the client each dataset belongs to a certain domain:
 - D2. Geotechnical
 
 
-### Dataset types
+### Dataset categories
 
-According to the client each dataset has a certain type:
+According to the client each dataset has a certain category:
 
-- T1. Bathymetry
-- T2. Backscatter
-- T3. Seismic
-- T4. Magnetometer/gradiometer
-- T5. Superficial sediment samples
-- T6. Cores
-- T7. CPT tests
+- C1. Bathymetry
+- C2. Backscatter
+- C3. Seismic
+- C4. Magnetometer/gradiometer
+- C5. Superficial sediment samples
+- C6. Cores
+- C7. CPT tests
 
 
 ### Workflow stages
@@ -62,6 +74,9 @@ This format is used as:
 | mbes-bathy | S2. Quality control data | x | - |
 | mbes-bathy | S3. Processed data | - | x |
 | mbes-bathy | S4. Interpreted data | x | x |
+| mbes-bsk | S1. Raw data | x | - |
+| mbes-bsk | S2. Quality control data | - | x |
+| mbes-bsk | S4. Interpreted data | x | x |
 
 ##### Notes
 
@@ -73,6 +88,7 @@ This format is used as:
 | dataset | stage | primary file | secondary file |
 | - | - | - | - |
 | mbes-bathy | S4. Interpreted data | x | - |
+| mbes-bsk | S4. Interpreted data | x | - |
 
 ##### Notes
 
@@ -83,7 +99,8 @@ This format is used as:
 
 | dataset | stage | primary file | secondary file |
 | - | - | - | - |
-| mbes-bathy | S4. Interpreted data | x | - |
+| mbes-bathy | S3. Processed data | x | - |
+| mbes-bsk | S3. Processed data | x | - |
 
 ##### Notes
 
@@ -98,6 +115,7 @@ This format is used as:
 | - | - | - | - |
 | mbes-bathy | S3. Processed data | - | x |
 | mbes-bathy | S4. Interpreted data | x | x |
+| mbes-bsk | S4. Interpreted data | x | x |
 
 ##### Notes
 
@@ -112,6 +130,10 @@ This format is used as:
 | mbes-bathy | S2. Quality control data | - | x |
 | mbes-bathy | S3. Processed data | - | x |
 | mbes-bathy | S4. Interpreted data | x | x |
+| mbes-bsk | S1. Raw data | - | x |
+| mbes-bsk | S2. Quality control data | - | x |
+| mbes-bsk | S3. Processed data | - | x |
+| mbes-bsk | S4. Interpreted data | x | x |
 
 ##### Notes
 
@@ -124,6 +146,10 @@ This format is used as:
 | - | - | - | - |
 | mbes-bathy | S3. Processed data | x | x |
 | mbes-bathy | S4. Interpreted data | x | - |
+| mbes-bsk | S3. Quality control data | x | - |
+| mbes-bsk | S3. Processed data | x | - |
+| mbes-bsk | S4. Interpreted data | x | - |
+
 
 ##### Notes
 
@@ -135,6 +161,7 @@ This format is used as:
 | dataset | stage | primary file | secondary file |
 | - | - | - | - |
 | mbes-bathy | S1. Raw data | x | - |
+| mbes-bsk | S1. Raw data | x | - |
 
 ##### Notes
 
@@ -172,7 +199,7 @@ This format is used as:
 
 - **Acronym:** MBES/BATHY (aka mbes-bathy)
 - **Method type:** D1. Geophysical
-- **Data type:** T1. Bathymetry
+- **Data type:** C1. Bathymetry
 - **Purpose of this data:** Multibeam echo sounder - bathymetry data
 
 ## Related file formats
@@ -193,7 +220,7 @@ This format is used as:
 
 - **Acronym:** MBES/BSK (aka mbes-bsk)
 - **Method type:** D1. Geophysical
-- **Data type:** T2. Backscatter
+- **Data type:** C2. Backscatter
 - **Purpose of this data:** Multibeam echo sounder - backscatter data
 
 ## Related file formats
@@ -208,9 +235,8 @@ This format is used as:
 - [.shp](#shp)
 - [.xls](#xls)
 
+
 # SBP
-
-
 
 # S-UHRS
 

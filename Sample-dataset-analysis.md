@@ -1,6 +1,6 @@
 Below are details about the datasets to store in seis-lab-data catalog. These were initially provided by the client and then further analyzed.
 
-## Dataset schema considerations
+# Dataset schema considerations
 
 The information provided by the client is implicitly defining some of the required properties that a survey-related record instance should have. It seems a possible dataset schema could include
 
@@ -20,7 +20,7 @@ class Asset:
 ```
 
 
-### Domain types
+## Domain types
 
 According to the client each dataset belongs to a certain domain:
 
@@ -30,7 +30,7 @@ According to the client each dataset belongs to a certain domain:
 It will likely be beneficial if it is possible to add additional domain types, either at runtime or as an initialization parameter
 
 
-### Dataset categories
+## Dataset categories
 
 According to the client each dataset has a certain category:
 
@@ -45,7 +45,7 @@ According to the client each dataset has a certain category:
 It will likely be beneficial if it is possible to add additional domain types, either at runtime or as an initialization parameter
 
 
-### Workflow stages
+## Workflow stages
 
 The client classifies each dataset according to the following stage:
 
@@ -55,6 +55,8 @@ The client classifies each dataset according to the following stage:
 - S4. Interpreted data
 
 It will likely be beneficial if it is possible to add additional domain types, either at runtime or as an initialization parameter
+
+---
 
 # MBES/BATHY
 

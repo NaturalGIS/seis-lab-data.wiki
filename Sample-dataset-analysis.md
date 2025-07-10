@@ -52,7 +52,7 @@ This seems to refer to a directory containing project files related to the [CARI
 [CARIS HIPS and SIPS]: https://www.teledynecaris.com/en/products/hips-and-sips/
 
 
-#### `ascii (xyz.txt)`
+#### `.xyz`
 
 This format is used as:
 
@@ -178,7 +178,7 @@ This format is used as:
 ## Related file formats
 
 - [HPIS Project](#hips-project)
-- [ascii (xyz.txt)](#ascii-xyztxt)
+- [xyz](#xyz)
 - [.asc](#asc)
 - [.csar](#csar)
 - [.flt](#flt)
@@ -198,8 +198,19 @@ This format is used as:
 
 ## Related file formats
 
+- [ascii (xyz)](#xyz)
+- [.asc](#asc)
+- [.csar](#csar)
+- [.flt](#flt)
+- [.gdb](#gdb)
+- [.GeoTiff](#geotiff)
+- [kmall](#kmall)
+- [.shp](#shp)
+- [.xls](#xls)
 
 # SBP
+
+
 
 # S-UHRS
 

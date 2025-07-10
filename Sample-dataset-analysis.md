@@ -178,15 +178,15 @@ This format is used as:
 ## Related file formats
 
 - [HPIS Project](#hips-project)
-- [ascii (xyz.txt)](#ascii-(xyz.txt))
-- [.asc](#.asc)
-- [.csar](#.csar)
-- [.flt](#.flt)
-- [.gdb](#.gdb)
-- [.GeoTiff](#.geotiff)
-- [kmall](#.kmall)
-- [.shp](#.shp)
-- [.xls](#.xls)
+- [ascii (xyz.txt)](#ascii-xyztxt)
+- [.asc](#asc)
+- [.csar](#csar)
+- [.flt](#flt)
+- [.gdb](#gdb)
+- [.GeoTiff](#geotiff)
+- [kmall](#kmall)
+- [.shp](#shp)
+- [.xls](#xls)
 
 
 # MBES/BSK

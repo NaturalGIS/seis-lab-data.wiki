@@ -2,17 +2,21 @@ Below are details about the datasets to store in seis-lab-data catalog. These we
 
 ## Dataset schema considerations
 
-The information provided by the client is implicitly defining some of the required properties that a survey-related record instance should have. Morevoer, the grouping of labels seems to hint at a way to uniquely identify datasets, with a possible identifier being made of
+The information provided by the client is implicitly defining some of the required properties that a survey-related record instance should have. It seems a possible dataset schema could include
 
 ```
-{acronym}_{domain}_{category}_{stage}_{hierarchy}
-```
+class Dataset:
+    acronym: str
+    domain_type: DatasetDomain
+    category: DatasetCategory
+    stage: DatasetWorkflowStage
+    primary_files: list[Asset]
+    secondary_files: list[Asset]
 
-with examples being:
 
-```
-mbes-bathy_geophysical_bathymetry_raw-data_primary
-mbes-bsk_geophysical_backscatter_qc-data_secondary
+class Asset:
+    media_type: str
+    storage_url: URL
 ```
 
 We can likely condense this further, as the acronym seems to uniquely identify (domain, category) pairs - _e.g._ an acronym of `mbes-bathy` implies `domain=geophysical` and `category=bathymetry`. So perhaps an identifier can simply be made of

@@ -56,154 +56,6 @@ The client classifies each dataset according to the following stage:
 
 It will likely be beneficial if it is possible to add additional domain types, either at runtime or as an initialization parameter
 
-## File formats
-
-#### `HIPS Project`
-
-This format is used by:
-
-| dataset | stage | primary output | secondary output |
-| - | - | - | - |
-| mbes-bathy | S3. Processed data | x | - |
-
-##### Notes
-
-This seems to refer to a directory containing project files related to the [CARIS HIPS and SIPS] software, which is a product for processing hydrographic survey data.
-
-[CARIS HIPS and SIPS]: https://www.teledynecaris.com/en/products/hips-and-sips/
-
-
-#### `.xyz`
-
-This format is used as:
-
-| dataset | stage | primary file | secondary file |
-| - | - | - | - |
-| mbes-bathy | S1. Raw data | x | - |
-| mbes-bathy | S2. Quality control data | x | - |
-| mbes-bathy | S3. Processed data | - | x |
-| mbes-bathy | S4. Interpreted data | x | x |
-| mbes-bsk | S1. Raw data | x | - |
-| mbes-bsk | S2. Quality control data | - | x |
-| mbes-bsk | S4. Interpreted data | x | x |
-
-##### Notes
-
-
-#### `.asc`
-
-This format is used as:
-
-| dataset | stage | primary file | secondary file |
-| - | - | - | - |
-| mbes-bathy | S4. Interpreted data | x | - |
-| mbes-bsk | S4. Interpreted data | x | - |
-
-##### Notes
-
-
-#### `.csar`
-
-This format is used as:
-
-| dataset | stage | primary file | secondary file |
-| - | - | - | - |
-| mbes-bathy | S3. Processed data | x | - |
-| mbes-bsk | S3. Processed data | x | - |
-
-##### Notes
-
-This seems to be a CARIS Spatial Archive file, a raster format for gridded bathymetry and elevation, as per https://docs.safe.com/fme/2017.1/html/FME_Desktop_Documentation/FME_ReadersWriters/csar/csar.htm
-
-
-#### `.flt`
-
-This format is used as:
-
-| dataset | stage | primary file | secondary file |
-| - | - | - | - |
-| mbes-bathy | S3. Processed data | - | x |
-| mbes-bathy | S4. Interpreted data | x | x |
-| mbes-bsk | S4. Interpreted data | x | x |
-
-##### Notes
-
-
-#### `.gdb`
-
-This format is used as:
-
-| dataset | stage | primary file | secondary file |
-| - | - | - | - |
-| mbes-bathy | S1. Raw data | - | x |
-| mbes-bathy | S2. Quality control data | - | x |
-| mbes-bathy | S3. Processed data | - | x |
-| mbes-bathy | S4. Interpreted data | x | x |
-| mbes-bsk | S1. Raw data | - | x |
-| mbes-bsk | S2. Quality control data | - | x |
-| mbes-bsk | S3. Processed data | - | x |
-| mbes-bsk | S4. Interpreted data | x | x |
-
-##### Notes
-
-
-#### `.GeoTiff`
-
-This format is used as:
-
-| dataset | stage | primary file | secondary file |
-| - | - | - | - |
-| mbes-bathy | S3. Processed data | x | x |
-| mbes-bathy | S4. Interpreted data | x | - |
-| mbes-bsk | S3. Quality control data | x | - |
-| mbes-bsk | S3. Processed data | x | - |
-| mbes-bsk | S4. Interpreted data | x | - |
-
-
-##### Notes
-
-
-#### `kmall`
-
-This format is used as:
-
-| dataset | stage | primary file | secondary file |
-| - | - | - | - |
-| mbes-bathy | S1. Raw data | x | - |
-| mbes-bsk | S1. Raw data | x | - |
-
-##### Notes
-
-This seems to be data from a Kongsberg product. The format is binary and is documented at https://www.kongsbergdiscovery.online/sis/kmall/html/index.html
-
-
-#### `.shp`
-
-This format is used as:
-
-| dataset | stage | primary file | secondary file |
-| - | - | - | - |
-| mbes-bathy | S1. Raw data | - | x |
-| mbes-bathy | S2. Quality control data | - | x |
-| mbes-bathy | S3. Processed data | - | x |
-| mbes-bathy | S4. Interpreted data | - | x |
-
-##### Notes
-
-
-#### `.xls`
-
-This format is used as:
-
-| dataset | stage | primary file | secondary file |
-| - | - | - | - |
-| mbes-bathy | S1. Raw data | - | x |
-| mbes-bathy | S2. Quality control data | - | x |
-| mbes-bathy | S3. Processed data | - | x |
-
-##### Notes
-
-
 # MBES/BATHY
 
 - **Acronym:** MBES/BATHY (aka mbes-bathy)
@@ -260,4 +112,155 @@ This format is used as:
 # Vib
 
 # CPT
+
+
+
+
+# File formats
+
+## `HIPS Project`
+
+This format is used by:
+
+| dataset | stage | primary output | secondary output |
+| - | - | - | - |
+| mbes-bathy | S3. Processed data | x | - |
+
+### Notes
+
+This seems to refer to a directory containing project files related to the [CARIS HIPS and SIPS] software, which is a product for processing hydrographic survey data.
+
+[CARIS HIPS and SIPS]: https://www.teledynecaris.com/en/products/hips-and-sips/
+
+
+## `.xyz`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| mbes-bathy | S1. Raw data | x | - |
+| mbes-bathy | S2. Quality control data | x | - |
+| mbes-bathy | S3. Processed data | - | x |
+| mbes-bathy | S4. Interpreted data | x | x |
+| mbes-bsk | S1. Raw data | x | - |
+| mbes-bsk | S2. Quality control data | - | x |
+| mbes-bsk | S4. Interpreted data | x | x |
+
+### Notes
+
+
+## `.asc`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| mbes-bathy | S4. Interpreted data | x | - |
+| mbes-bsk | S4. Interpreted data | x | - |
+
+### Notes
+
+
+## `.csar`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| mbes-bathy | S3. Processed data | x | - |
+| mbes-bsk | S3. Processed data | x | - |
+
+### Notes
+
+This seems to be a CARIS Spatial Archive file, a raster format for gridded bathymetry and elevation, as per https://docs.safe.com/fme/2017.1/html/FME_Desktop_Documentation/FME_ReadersWriters/csar/csar.htm
+
+
+## `.flt`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| mbes-bathy | S3. Processed data | - | x |
+| mbes-bathy | S4. Interpreted data | x | x |
+| mbes-bsk | S4. Interpreted data | x | x |
+
+### Notes
+
+
+## `.gdb`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| mbes-bathy | S1. Raw data | - | x |
+| mbes-bathy | S2. Quality control data | - | x |
+| mbes-bathy | S3. Processed data | - | x |
+| mbes-bathy | S4. Interpreted data | x | x |
+| mbes-bsk | S1. Raw data | - | x |
+| mbes-bsk | S2. Quality control data | - | x |
+| mbes-bsk | S3. Processed data | - | x |
+| mbes-bsk | S4. Interpreted data | x | x |
+
+### Notes
+
+
+## `.GeoTiff`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| mbes-bathy | S3. Processed data | x | x |
+| mbes-bathy | S4. Interpreted data | x | - |
+| mbes-bsk | S3. Quality control data | x | - |
+| mbes-bsk | S3. Processed data | x | - |
+| mbes-bsk | S4. Interpreted data | x | - |
+
+
+### Notes
+
+
+## `kmall`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| mbes-bathy | S1. Raw data | x | - |
+| mbes-bsk | S1. Raw data | x | - |
+
+### Notes
+
+This seems to be data from a Kongsberg product. The format is binary and is documented at https://www.kongsbergdiscovery.online/sis/kmall/html/index.html
+
+
+## `.shp`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| mbes-bathy | S1. Raw data | - | x |
+| mbes-bathy | S2. Quality control data | - | x |
+| mbes-bathy | S3. Processed data | - | x |
+| mbes-bathy | S4. Interpreted data | - | x |
+
+### Notes
+
+
+## `.xls`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| mbes-bathy | S1. Raw data | - | x |
+| mbes-bathy | S2. Quality control data | - | x |
+| mbes-bathy | S3. Processed data | - | x |
+
+### Notes
+
 

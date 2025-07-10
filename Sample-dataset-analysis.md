@@ -19,20 +19,6 @@ class Asset:
     storage_url: URL
 ```
 
-We can likely condense this further, as the acronym seems to uniquely identify (domain, category) pairs - _e.g._ an acronym of `mbes-bathy` implies `domain=geophysical` and `category=bathymetry`. So perhaps an identifier can simply be made of
-
-```
-{acronym}_{stage}_{hierarchy}
-```
-
-with examples being:
-
-```
-mbes-bathy_raw-data_primary
-mbes-bsk_qc-data_secondary
-```
-
-
 
 ### Domain types
 
@@ -40,6 +26,8 @@ According to the client each dataset belongs to a certain domain:
 
 - D1. Geophysical
 - D2. Geotechnical
+
+It will likely be beneficial if it is possible to add additional domain types, either at runtime or as an initialization parameter
 
 
 ### Dataset categories
@@ -54,6 +42,8 @@ According to the client each dataset has a certain category:
 - C6. Cores
 - C7. CPT tests
 
+It will likely be beneficial if it is possible to add additional domain types, either at runtime or as an initialization parameter
+
 
 ### Workflow stages
 
@@ -63,6 +53,8 @@ The client classifies each dataset according to the following stage:
 - S2. Quality control data
 - S3. Processed data
 - S4. Interpreted data
+
+It will likely be beneficial if it is possible to add additional domain types, either at runtime or as an initialization parameter
 
 ## File formats
 

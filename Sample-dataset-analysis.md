@@ -35,7 +35,7 @@ The client classifies each dataset according to the following stage:
 - S3. Processed data
 - S4. Interpreted data
 
-### File formats
+## File formats
 
 #### `HIPS Project`
 

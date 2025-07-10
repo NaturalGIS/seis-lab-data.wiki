@@ -15,6 +15,19 @@ mbes-bathy_geophysical_bathymetry_raw-data_primary
 mbes-bsk_geophysical_backscatter_qc-data_secondary
 ```
 
+We can likely condense this further, as the acronym seems to uniquely identify (domain, category) pairs - _e.g._ an acronym of `mbes-bathy` implies `domain=geophysical` and `category=bathymetry`. So perhaps an identifier can simply be made of
+
+```
+{acronym}_{stage}_{hierarchy}
+```
+
+with examples being:
+
+```
+mbes-bathy_raw-data_primary
+mbes-bsk_qc-data_secondary
+```
+
 
 
 ### Domain types

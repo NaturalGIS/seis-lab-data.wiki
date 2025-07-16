@@ -266,3 +266,16 @@ This format is used as:
 ### Notes
 
 
+## `.jsf`
+
+This format is used as:
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| sbp | S1. Raw data | x | - |
+
+### Notes
+
+This seems to be a format used by [EdgeTech](https://www.edgetech.com/) - the specification can be found in this pdf document: 
+
+https://www.edgetech.com/wp-content/uploads/2023/04/0023492_Rev_N.pdf

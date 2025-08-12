@@ -236,8 +236,7 @@ This format is used as:
 
 ### Notes
 
-This seems to be data from a Kongsberg product. The format is binary and is documented at https://www.kongsbergdiscovery.online/sis/kmall/html/index.html
-
+This seems to be data from a Kongsberg product (the Kongsberg multibeam echosounder systems - MBES). The format is binary and based on datagrams and is documented at https://www.kongsbergdiscovery.online/sis/kmall/html/index.html, where the C/C++ structures defining the datagrams are also available. A python module exists and it's available from [Github](https://github.com/valschmidt/kmall.git) (last updated 2 years ago, last tagged release 5 years ago). The author claims the package is incomplete, but it seems to me it's able to provide some of the basic information about the data shipped within a .kmall file.
 
 ## `.shp`
 

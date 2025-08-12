@@ -254,7 +254,7 @@ struct EMdgmSPOdataBlock_def
  };
 ```
 
-the Python package produces reports that are instances of pandoc objects
+the Python package produces also reports that are instances of pandoc objects, but provides support for direct datagram reading
 ```
 >>> import kmall
 

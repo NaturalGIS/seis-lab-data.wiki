@@ -236,7 +236,53 @@ This format is used as:
 
 ### Notes
 
-This seems to be data from a Kongsberg product (the Kongsberg multibeam echosounder systems - MBES). The format is binary and based on datagrams and is documented at https://www.kongsbergdiscovery.online/sis/kmall/html/index.html, where the C/C++ structures defining the datagrams are also available. A python module exists and it's available from [Github](https://github.com/valschmidt/kmall.git) (last updated 2 years ago, last tagged release 5 years ago). The author claims the package is incomplete, but it seems to me it's able to provide some of the basic information about the data shipped within a .kmall file.
+This seems to be data from a Kongsberg product (the Kongsberg multibeam echosounder systems - MBES). The format is binary and based on datagrams and is documented at https://www.kongsbergdiscovery.online/sis/kmall/html/index.html, where the C/C++ structures defining the datagrams are also available. A python module exists and it's available from [Github](https://github.com/valschmidt/kmall.git) (last updated 2 years ago, last tagged release 5 years ago). The author claims the package is incomplete, but it seems to me it's able to provide some of the basic information about the data shipped within a .kmall file. To the layman datagrams of the type '#SPO' seems to be the more general and relevant for the spatial and temporal ranges determination, but understanding the technicalities requires to understand how these data are collected 
+
+the #SPO datagram C/C++ struct definition is 
+```
+struct EMdgmSPOdataBlock_def
+ {
+         uint32_t timeFromSensor_sec;            
+         uint32_t timeFromSensor_nanosec;            
+         float posFixQuality_m;  
+         double correctedLat_deg;   
+         double correctedLong_deg;   
+         float speedOverGround_mPerSec;  
+         float courseOverGround_deg;   
+         float ellipsoidHeightReRefPoint_m;  
+         int8_t posDataFromSensor[MAX_SPO_DATALENGTH]; 
+ };
+```
+
+the Python package produces reports that are instances of pandoc objects
+```
+>>> import kmall
+
+>>> km = kmall.kmall('data/0007_20190513_154724_ASVBEN.kmall')
+>>> km.report_packet_types()
+             Count     Size:  Min Size  Max Size
+MessageType                                     
+b'#CPO'         87     13572       156       156
+b'#IIP'          1      1054      1054      1054
+b'#IOP'          1      1332      1332      1332
+b'#MRZ'        472  32556126     68688     69120
+b'#SCL'         87      6612        76        76
+b'#SKM'         86   1159680     13368     13632
+b'#SPO'         87     13572       156       156
+b'#SVP'          1       292       292       292
+b'#SVT'       2181    148308        68        68
+
+>>> km.OpenFiletoRead()
+>>> SPOIndex["ByteOffset"].iloc[0]
+16862
+>>> SPOIndex["ByteOffset"].iloc[1]
+446474
+>>> km.FID.seek(SPOIndex["ByteOffset"].iloc[0],0)
+16862
+>>> dg = km.read_EMdgmSPO()
+>>> dg
+{'header': {'numBytesDgm': 156, 'dgmType': b'#SPO', 'dgmVersion': 0, 'systemID': 40, 'echoSounderID': 2040, 'dgtime': 1557762444.784905, 'dgdatetime': datetime.datetime(2019, 5, 13, 15, 47, 24, 784905)}, 'cmnPart': {'numBytesCmnPart': 8, 'sensorSystem': 0, 'sensorStatus': 577, 'padding': 16087}, 'sensorData': {'timeFromSensor_sec': 1557762444, 'timeFromSensor_nanosec': 778000000, 'datetime': datetime.datetime(2019, 5, 13, 15, 47, 24, 778000), 'posFixQuality_m': 1.7999999523162842, 'correctedLat_deg': 45.465634228499994, 'correctedLong_deg': -83.61456595566666, 'speedOverGround_mPerSec': 2.569525957107544, 'courseOverGround_deg': 119.93270111083984, 'ellipsoidHeightReRefPoint_m': 138.61500549316406, 'posDataFromSensor': b'$INGGK,154724.778,051319,4527.93805371,N,08336.87395734,W,4,31,1.8,EHT138.615,M*7A'}}
+```
 
 ## `.shp`
 

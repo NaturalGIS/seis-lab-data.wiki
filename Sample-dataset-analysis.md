@@ -236,7 +236,7 @@ This format is used as:
 
 ### Notes
 
-This seems to be data from a Kongsberg product (the Kongsberg multibeam echosounder systems - MBES). The format is binary and based on datagrams and is documented at https://www.kongsbergdiscovery.online/sis/kmall/html/index.html, where the C/C++ structures defining the datagrams are also available. A python module exists and it's available from [Github](https://github.com/valschmidt/kmall.git) (last updated 2 years ago, last tagged release 5 years ago). The author claims the package is incomplete, but it seems to me it's able to provide some of the basic information about the data shipped within a .kmall file. To the layman datagrams of the type '#SPO' seems to be the more general and relevant for the spatial and temporal ranges determination, but understanding the technicalities requires to understand how these data are collected 
+This seems to be data from a Kongsberg product (the Kongsberg multibeam echosounder systems - MBES). The format is binary and based on datagrams and is documented at https://www.kongsbergdiscovery.online/sis/kmall/html/index.html, where the C/C++ structures defining the datagrams are also available. A python module exists and it's available from [Github](https://github.com/valschmidt/kmall.git) (last update 2 years ago, last tagged release 5 years ago). The author claims the package is incomplete, but it seems to me it's able to pull some of the basic information from a .kmall file. Spatial and temporal ranges determination can be inferred for example from datagrams of the type '#SPO' and #MRZ
 
 the #SPO datagram C/C++ struct definition is 
 ```
@@ -254,7 +254,7 @@ struct EMdgmSPOdataBlock_def
  };
 ```
 
-the Python package produces also reports that are instances of pandoc objects, but provides support for direct datagram reading
+the Python package produces reports that are instances of pandoc objects, but provides also support for direct datagram reading. *Notice: the following example works with the last tagged release of the module. Documentation on GitHub consistently refers to a capitalized KMALL package, which probably means they changed the name of the module/class in the unreleased code in the repository
 ```
 >>> import kmall
 

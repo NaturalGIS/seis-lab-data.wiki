@@ -151,6 +151,26 @@ This format is used as:
 
 ### Notes
 
+Python's package osgeo provides a gdal module that can read .xyz data into da [Dataset](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Dataset) object. From a Dataset the [Bands][https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Band) (layers) can be read e region of a layer be extracted. Elements of a Band are the points of the dataset.
+
+```
++--------------------------------------------------------------+
+|                        Dataset                               |
+| (whole raster file, e.g., example.xyz, example.tif)          |
+|                                                              |
+|   ┌───────────────────┐  ┌───────────────────┐  ┌───────────┐|
+|   | Band 1            |  | Band 2            |  | Band 3    ||
+|   | (full layer data) |  | (full layer data) |  | ...       ||
+|   | e.g., Red channel |  | e.g., Green chan. |  | ...       ||
+|   └───────────────────┘  └───────────────────┘  └───────────┘|
+|       ↑                                                      |    
+|       |   **Each Band covers the *whole* extent**            |
+|       |   with same XSize × YSize as dataset                 | 
+|                                                              |
++--------------------------------------------------------------+
+```
+apparently the osgeo.gdal methods are inefficient when reading .xyz dataset with sparse data, as they must interpolate in order to have a raster representation of the data. Gdal offers GDal_Grid as a tool to interpolate such layers
+
 ## `.asc`
 
 This format is used as:

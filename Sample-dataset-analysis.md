@@ -151,7 +151,7 @@ This format is used as:
 
 ### Notes
 
-Python's package osgeo provides a gdal module that can read .xyz data into da (Dataset)[https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Dataset] object. From a Dataset the [Bands][https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Band) (layers) can be read e region of a layer be extracted. Elements of a Band are the points of the dataset.
+Python's package osgeo provides a gdal module that can read .xyz data into da [Dataset](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Dataset) object. From a Dataset the [Bands](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Band) (layers) can be read e region of a layer be extracted. Elements of a Band are the points of the dataset.
 
 ```
 +--------------------------------------------------------------+

@@ -151,7 +151,6 @@ This format is used as:
 
 ### Notes
 
-
 ## `.asc`
 
 This format is used as:

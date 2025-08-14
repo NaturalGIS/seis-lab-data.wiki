@@ -151,7 +151,10 @@ This format is used as:
 
 ### Notes
 
-Python's package osgeo provides a gdal module that can read .xyz data into da [Dataset](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Dataset) object. From a Dataset the [Bands](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Band) (layers or channels) can be read and region of a layer be extracted. Elements of a Band are the points of the dataset.
+Python's package osgeo provides a gdal module that can read .xyz data into da
+[Dataset](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Dataset) object. From a Dataset the
+[Bands](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Band) (layers or channels) can be read and region of a
+layer be extracted. Elements of a Band are the points of the dataset.
 
 ```
 +--------------------------------------------------------------+
@@ -169,7 +172,9 @@ Python's package osgeo provides a gdal module that can read .xyz data into da [D
 |                                                              |
 +--------------------------------------------------------------+
 ```
-Gdal offers [GDal.Grid()](https://gdal.org/en/stable/api/python/utilities.html#osgeo.gdal.Grid) or even the command line [gdal_grid](https://gdal.org/en/stable/programs/gdal_grid.html) tool to generated raster images by interpolating pixels values. Sparse points data are typically stored in .csv files
+Gdal offers [GDal.Grid()](https://gdal.org/en/stable/api/python/utilities.html#osgeo.gdal.Grid) or even the command line
+[gdal_grid](https://gdal.org/en/stable/programs/gdal_grid.html) tool to generated raster images by interpolating pixels values.
+Sparse points data are typically stored in .csv files
 
 ## `.asc`
 
@@ -194,7 +199,20 @@ This format is used as:
 
 ### Notes
 
-This seems to be a CARIS Spatial Archive file, a raster format for gridded bathymetry and elevation, as per https://docs.safe.com/fme/2017.1/html/FME_Desktop_Documentation/FME_ReadersWriters/csar/csar.htm
+This seems to be a CARIS Spatial Archive file, a raster format for gridded bathymetry and elevation, as per
+https://docs.safe.com/fme/2017.1/html/FME_Desktop_Documentation/FME_ReadersWriters/csar/csar.htm
+
+The only utility I can could come up with is stored in [ocvniciusnog](https://github.com/ocviniciusnog/mk-carisapi)
+repository. This repo ships a series of python script that serve as batch utility to run a **carisbatch** command that,
+to my understanding, is in the repo as a compiled Python file. As such this is an architecture os binary dependent file
+
+The requirements section is the README.md file explicitly refers to a Teledyne Caris Hips and Sips (with a valid license)
+product. So it's not clear to me how even how this stuff can be technically and legally run 
+
+Specific details about TCH&S can be found at the (hideously formatted) URL 
+https://www.teledynecaris.com/docs/7.0/hips%20and%20sips//index.html#page/CARIS%2520HIPS%2520and%2520SIPS%2520Help%2FHIPS%2520NOTICES.01.1.html%23
+
+The utility seems to be quite flexible and able to manipulate files in other formats, such as the .kmall format
 
 
 ## `.flt`

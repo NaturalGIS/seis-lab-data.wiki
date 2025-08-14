@@ -171,6 +171,28 @@ Python's package osgeo provides a gdal module that can read .xyz data into da [D
 ```
 apparently the osgeo.gdal methods are inefficient when reading .xyz dataset with sparse data, as they must interpolate in order to have a raster representation of the data. Gdal offers GDal.Grid() or even the command line gdal_grid tool to interpolate pixels in such layers
 
+```
+from osgeo import gdal
+
+# sparse data stored in points.csv
+
+input_csv = "points.csv"
+output_tif = "output.tif"
+
+# Interpolate points into a raster (inverse distance weighting here)
+gdal.Grid(
+    destName=output_tif,      # Output raster
+    srcDS=input_csv,          # Input point data
+    format="GTiff",           # Output format
+    outputType=gdal.GDT_Float32,
+    algorithm="invdist:power=2.0:smoothing=1.0",  # interpolation method
+    zfield="Z",               # Column name for Z values
+    outputBounds=[10, 30, 50, 30],  # xmin, xmax, ymax, ymin
+    width=100, height=100     # output raster size in pixels
+)
+
+```
+
 ## `.asc`
 
 This format is used as:

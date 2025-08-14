@@ -151,7 +151,7 @@ This format is used as:
 
 ### Notes
 
-Python's package osgeo provides a gdal module that can read .xyz data into da [Dataset](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Dataset) object. From a Dataset the [Bands](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Band) (layers) can be read and region of a layer be extracted. Elements of a Band are the points of the dataset.
+Python's package osgeo provides a gdal module that can read .xyz data into da [Dataset](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Dataset) object. From a Dataset the [Bands](https://gdal.org/en/stable/api/python/raster_api.html#osgeo.gdal.Band) (layers or channels) can be read and region of a layer be extracted. Elements of a Band are the points of the dataset.
 
 ```
 +--------------------------------------------------------------+
@@ -169,29 +169,7 @@ Python's package osgeo provides a gdal module that can read .xyz data into da [D
 |                                                              |
 +--------------------------------------------------------------+
 ```
-apparently the osgeo.gdal methods are inefficient when reading .xyz dataset with sparse data, as they must interpolate in order to have a raster representation of the data. Gdal offers GDal.Grid() or even the command line gdal_grid tool to interpolate pixels in such layers
-
-```
-from osgeo import gdal
-
-# sparse data stored in points.csv
-
-input_csv = "points.csv"
-output_tif = "output.tif"
-
-# Interpolate points into a raster (inverse distance weighting here)
-gdal.Grid(
-    destName=output_tif,      # Output raster
-    srcDS=input_csv,          # Input point data
-    format="GTiff",           # Output format
-    outputType=gdal.GDT_Float32,
-    algorithm="invdist:power=2.0:smoothing=1.0",  # interpolation method
-    zfield="Z",               # Column name for Z values
-    outputBounds=[10, 30, 50, 30],  # xmin, xmax, ymax, ymin
-    width=100, height=100     # output raster size in pixels
-)
-
-```
+Gdal offers GDal.Grid() or even the command line gdal_grid tool to generated raster images by interpolating pixels values. Sparse points data are typically stored in .csv files
 
 ## `.asc`
 
@@ -322,7 +300,9 @@ b'#SVT'       2181    148308        68        68
 16862
 >>> dg = km.read_EMdgmSPO()
 >>> dg
-{'header': {'numBytesDgm': 156, 'dgmType': b'#SPO', 'dgmVersion': 0, 'systemID': 40, 'echoSounderID': 2040, 'dgtime': 1557762444.784905, 'dgdatetime': datetime.datetime(2019, 5, 13, 15, 47, 24, 784905)}, 'cmnPart': {'numBytesCmnPart': 8, 'sensorSystem': 0, 'sensorStatus': 577, 'padding': 16087}, 'sensorData': {'timeFromSensor_sec': 1557762444, 'timeFromSensor_nanosec': 778000000, 'datetime': datetime.datetime(2019, 5, 13, 15, 47, 24, 778000), 'posFixQuality_m': 1.7999999523162842, 'correctedLat_deg': 45.465634228499994, 'correctedLong_deg': -83.61456595566666, 'speedOverGround_mPerSec': 2.569525957107544, 'courseOverGround_deg': 119.93270111083984, 'ellipsoidHeightReRefPoint_m': 138.61500549316406, 'posDataFromSensor': b'$INGGK,154724.778,051319,4527.93805371,N,08336.87395734,W,4,31,1.8,EHT138.615,M*7A'}}
+{'header': {'numBytesDgm': 156, 'dgmType': b'#SPO', 'dgmVersion': 0, 'systemID': 40, 'echoSounderID': 2040, 'dgtime': 1557762444.784905, 'dgdatetime': datetime.datetime(2019, 5, 13, 15, 47, 24, 784905)},
+'cmnPart': {'numBytesCmnPart': 8, 'sensorSystem': 0, 'sensorStatus': 577, 'padding': 16087},
+'sensorData': {'timeFromSensor_sec': 1557762444, 'timeFromSensor_nanosec': 778000000, 'datetime': datetime.datetime(2019, 5, 13, 15, 47, 24, 778000), 'posFixQuality_m': 1.7999999523162842, 'correctedLat_deg': 45.465634228499994, 'correctedLong_deg': -83.61456595566666, 'speedOverGround_mPerSec': 2.569525957107544, 'courseOverGround_deg': 119.93270111083984, 'ellipsoidHeightReRefPoint_m': 138.61500549316406, 'posDataFromSensor': b'$INGGK,154724.778,051319,4527.93805371,N,08336.87395734,W,4,31,1.8,EHT138.615,M*7A'}}
 ```
 
 ## `.shp`

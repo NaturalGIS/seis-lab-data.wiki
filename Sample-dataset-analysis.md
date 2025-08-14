@@ -169,7 +169,7 @@ Python's package osgeo provides a gdal module that can read .xyz data into da [D
 |                                                              |
 +--------------------------------------------------------------+
 ```
-apparently the osgeo.gdal methods are inefficient when reading .xyz dataset with sparse data, as they must interpolate in order to have a raster representation of the data. Gdal offers GDal_Grid as a tool to interpolate such layers
+apparently the osgeo.gdal methods are inefficient when reading .xyz dataset with sparse data, as they must interpolate in order to have a raster representation of the data. Gdal offers GDal.Grid() or even the command line gdal_grid tool to interpolate pixels in such layers
 
 ## `.asc`
 

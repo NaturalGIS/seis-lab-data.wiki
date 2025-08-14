@@ -169,7 +169,7 @@ Python's package osgeo provides a gdal module that can read .xyz data into da [D
 |                                                              |
 +--------------------------------------------------------------+
 ```
-Gdal offers GDal.Grid() or even the command line gdal_grid tool to generated raster images by interpolating pixels values. Sparse points data are typically stored in .csv files
+Gdal offers [GDal.Grid()](https://gdal.org/en/stable/api/python/utilities.html#osgeo.gdal.Grid) or even the command line [gdal_grid](https://gdal.org/en/stable/programs/gdal_grid.html) tool to generated raster images by interpolating pixels values. Sparse points data are typically stored in .csv files
 
 ## `.asc`
 
@@ -272,7 +272,6 @@ struct EMdgmSPOdataBlock_def
          int8_t posDataFromSensor[MAX_SPO_DATALENGTH]; 
  };
 ```
-
 the Python package produces reports that are instances of pandoc objects, but provides also support for direct datagram reading. *Notice: the following example works with the last tagged release of the module. Documentation on GitHub consistently refers to a capitalized KMALL package, which probably means they changed the name of the module/class in the unreleased code in the repository*
 ```
 >>> import kmall
@@ -304,6 +303,7 @@ b'#SVT'       2181    148308        68        68
 'cmnPart': {'numBytesCmnPart': 8, 'sensorSystem': 0, 'sensorStatus': 577, 'padding': 16087},
 'sensorData': {'timeFromSensor_sec': 1557762444, 'timeFromSensor_nanosec': 778000000, 'datetime': datetime.datetime(2019, 5, 13, 15, 47, 24, 778000), 'posFixQuality_m': 1.7999999523162842, 'correctedLat_deg': 45.465634228499994, 'correctedLong_deg': -83.61456595566666, 'speedOverGround_mPerSec': 2.569525957107544, 'courseOverGround_deg': 119.93270111083984, 'ellipsoidHeightReRefPoint_m': 138.61500549316406, 'posDataFromSensor': b'$INGGK,154724.778,051319,4527.93805371,N,08336.87395734,W,4,31,1.8,EHT138.615,M*7A'}}
 ```
+
 
 ## `.shp`
 

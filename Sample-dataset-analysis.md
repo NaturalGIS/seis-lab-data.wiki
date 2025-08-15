@@ -202,8 +202,8 @@ This format is used as:
 This seems to be a CARIS Spatial Archive file, a raster format for gridded bathymetry and elevation, as per
 https://docs.safe.com/fme/2017.1/html/FME_Desktop_Documentation/FME_ReadersWriters/csar/csar.htm
 
-The only utility I can could come up with is stored in [ocvniciusnog](https://github.com/ocviniciusnog/mk-carisapi)
-repository. This repo ships a series of python script that serve as batch utility to run a **carisbatch** command that,
+The only utility I can could come up with is stored at the [ocvniciusnog repository](https://github.com/ocviniciusnog/mk-carisapi)
+on GitHub. This repo ships a series of python script that serve as a batch utility to run a **carisbatch** command that,
 to my understanding, is in the repo as a compiled Python file. As such this is an architecture os binary dependent file
 
 The requirements section is the README.md file explicitly refers to a Teledyne Caris Hips and Sips (with a valid license)
@@ -245,6 +245,16 @@ This format is used as:
 
 ### Notes
 
+This format belongs to ESRI Arc Geodatabase Format family and to my understanding is
+actually a set of database files stored in a directory. The format should be readable with
+gdal's OpenFileGDB driver. This is in contrast with what stated in the
+[fileformat.com](https://docs.fileformat.com/database/gdb/) which claims "File GDB is ESRI
+proprietary format and its specifications are not available publicly. Due to this reason,
+the file format details for FIle GDB could not be documented anywhere other than some
+sources who have done it partially by reverse engineering". The reverse engineering
+project is available from
+[GitHub](https://github.com/rouault/dump_gdbtable/wiki/FGDB-Spec). But I guess if gdal can
+squeeze out of a gdb directory all we need to know we can get away with it
 
 ## `.GeoTiff`
 
@@ -261,6 +271,39 @@ This format is used as:
 
 ### Notes
 
+GeoTiff is clearly a TIFF image format adopting an extended (and I guess standard) set of
+specialized IFDs tags and it's supported by GDAL for creation, copy and georeferencing operations.
+
+Gdal standard operations should work on these files. For example this should get
+the spatial extension of a map
+```
+from osgeo import gdal
+
+# Open the dataset
+ds = gdal.Open("your_raster.tif")
+
+# Get GeoTransform
+# gt = (originX, pixelWidth, rotationX, originY, rotationY, pixelHeight)
+gt = ds.GetGeoTransform()
+
+# Raster size
+width = ds.RasterXSize
+height = ds.RasterYSize
+
+# Calculate bounds
+minx = gt[0]
+maxy = gt[3]
+maxx = minx + width * gt[1] + height * gt[2]
+miny = maxy + width * gt[4] + height * gt[5]
+
+extent = (minx, miny, maxx, maxy)
+
+print(f"Spatial extent (minX, minY, maxX, maxY): {extent}")
+
+# Close dataset
+ds = None
+```
+
 
 ## `kmall`
 
@@ -273,7 +316,15 @@ This format is used as:
 
 ### Notes
 
-This seems to be data from a Kongsberg product (the Kongsberg multibeam echosounder systems - MBES). The format is binary and based on datagrams and is documented at https://www.kongsbergdiscovery.online/sis/kmall/html/index.html, where the C/C++ structures defining the datagrams are also available. A python module exists and it's available from [Github](https://github.com/valschmidt/kmall.git) (last update 2 years ago, last tagged release 5 years ago). The author claims the package is incomplete, but it seems to me it's able to pull some of the basic information from a .kmall file. Spatial and temporal ranges determination can be inferred for example from datagrams of the type '#SPO' and #MRZ
+This seems to be data from a Kongsberg product (the Kongsberg multibeam echosounder
+systems - MBES). The format is binary and based on datagrams and is documented at
+https://www.kongsbergdiscovery.online/sis/kmall/html/index.html, where the C/C++
+structures defining the datagrams are also available. A python module exists and it's
+available from [Github](https://github.com/valschmidt/kmall.git) (last update 2 years ago,
+last tagged release 5 years ago). The author claims the package is incomplete, but it
+seems to me it's able to pull some of the basic information from a .kmall file. Spatial
+and temporal ranges determination can be inferred for example from datagrams of the type
+'#SPO' and #MRZ
 
 the #SPO datagram C/C++ struct definition is 
 ```
@@ -290,7 +341,11 @@ struct EMdgmSPOdataBlock_def
          int8_t posDataFromSensor[MAX_SPO_DATALENGTH]; 
  };
 ```
-the Python package produces reports that are instances of pandoc objects, but provides also support for direct datagram reading. *Notice: the following example works with the last tagged release of the module. Documentation on GitHub consistently refers to a capitalized KMALL package, which probably means they changed the name of the module/class in the unreleased code in the repository*
+the Python package produces reports that are instances of pandoc objects, but provides
+also support for direct datagram reading. *Notice: the following example works with the
+last tagged release of the module. Documentation on GitHub consistently refers to a
+capitalized KMALL module, which probably means they changed the name of the module/class
+in the unreleased code in the repository*
 ```
 >>> import kmall
 
@@ -360,6 +415,14 @@ This format is used as:
 
 ### Notes
 
-This seems to be a format used by [EdgeTech](https://www.edgetech.com/) - the specification can be found in this pdf document: 
+This seems to be a format used by [EdgeTech](https://www.edgetech.com/) - the
+specification can be found in this pdf document: 
 
 https://www.edgetech.com/wp-content/uploads/2023/04/0023492_Rev_N.pdf
+
+The documentation refers to a jsfdefs.h C header that actually is not available from the
+EdgeTech website, but an apparently EdgeTech created JSFDefs.h is available from
+[AVP-MOOS](https://github.com/d2snc/AVP-MOOS.git).  Within this repository you'll find
+[leitura_sonar.c](https://github.com/d2snc/AVP-MOOS/blob/master/legado/leitura_sonar.c),
+an example of reading data .jsf. In principle this might be a base from which we could
+build a Python extension (comments in the file are written in Portuguese)

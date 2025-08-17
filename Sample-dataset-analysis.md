@@ -227,6 +227,38 @@ This format is used as:
 
 ### Notes
 
+A technical description can be found at
+[lp360](https://support.lp360.com/hc/en-us/articles/31877093651347-Binary-Raster-Files-flt).
+that quotes ArcView™ 3.2 Help System. The explanation refers to a header file with extension .hdr which seems
+necessary in order to interpret correctly the data in .flt
+
+
+> The Binary Raster File format is a simple format that can be used to transfer
+> raster data between various applications. It consists of two files, the IEEE
+> floating-point file and a supporting ASCII header file. The header file must
+> have the same name as the data file, but with a .hdr file extension. The
+> header data includes the following keywords and values:
+
+>    * ncols - number of columns in the data set.  
+>    * nrows - number of rows in the data set.  
+>    * xllcenter or xllcorner - x-coordinate of the center or lower-left corner of the lower-left cell.
+>    * yllcenter or yllcorner - y-coordinate of the center or lower-left corner of the lower-left cell.
+>    * cellsize - cell size for the data set.  
+>    * nodata_value - value in the file assigned to cells whose value is unknown. This keyword and value is optional. The nodata_value defaults to -9999.
+>    * byteorder - the byte order of the binary cell values. You can choose between two keywords, msbfirst or lsbfirst. Msbfirst is used for cell values written with
+the most significant bit first. Lsbfirst is used for cell values written with the least significant bit first.
+
+Header file example, ncols 480 nrows 450 xllcorner 378923 yllcorner 4072345
+cellsize 30 nodata_value -32768 byteorder msbfirst The data file will be a
+matrix of 32 bit signed IEEE floating-point values. The file will have a line of
+binary numbers for each row in the data set. The first line of data is the top
+row of the data set, moving from left to right. The Binary Raster File format
+can be imported using the Spatial or 3D Analyst extensions for ArcView™ 3.x or
+ArcGIS™. References: ArcView™ 3.2 Help System
+
+
+
+
 
 ## `.gdb`
 
@@ -304,6 +336,8 @@ print(f"Spatial extent (minX, minY, maxX, maxY): {extent}")
 ds = None
 ```
 
+but I guess this is a good option if the geometry returned is expressing the extent in coordinates
+that have been correcly localized
 
 ## `kmall`
 
@@ -391,6 +425,82 @@ This format is used as:
 
 ### Notes
 
+.shp files are a type of **vector data file format** used in geographic information 
+systems (GIS) to store the location, shape, and attributes of geographic features
+like points, lines, and polygons. They are part of a collection of files that work 
+together to represent spatial data, with the .shp file specifically containing the
+geometry data.
+
+GDAL can read ESRI Shapefiles and [GDAL Manual Page](https://gdal.org/en/stable/drivers/vector/shapefile.html)
+stresses out that
+
+>Normally the OGR Shapefile driver treats a whole directory of shapefiles as a
+>dataset, and a single shapefile within that directory as a layer. In this case
+>the directory name should be used as the dataset name. However, it is also
+>possible to use one of the files (.shp, .shx or .dbf) in a shapefile set as the
+>dataset name, and then it will be treated as a dataset with one layer.
+
+ChatGPT produced an example easy to understand
+
+```
+from osgeo import ogr
+
+# Open the Shapefile
+shapefile = "your_file.shp"
+ds = ogr.Open(shapefile)
+if ds is None:
+    raise RuntimeError(f"Could not open {shapefile}")
+
+# Get the first layer (a Shapefile usually has one layer)
+layer = ds.GetLayer(0)
+
+# Loop through features
+for feature in layer:
+    # Geometry (spatial data)
+    geom = feature.GetGeometryRef()
+    print("Geometry type:", geom.GetGeometryName())
+    print("WKT:", geom.ExportToWkt())  # WKT representation
+    
+    # Attribute fields
+    for i in range(feature.GetFieldCount()):
+        field_name = feature.GetDefnRef().GetFieldDefn(i).GetName()
+        field_value = feature.GetField(i)
+        print(f"{field_name}: {field_value}")
+
+    print("-" * 40)
+
+```
+
+I also found an (to me) [interesting
+introduction](https://pages.cms.hu-berlin.de/baumamat/geopybook/chapters/ogr_vector/ogr_structure.html)
+
+```
+# Open the shapefile
+ds = ogr.Open(folder + "EU_vector/gadm36.shp")
+
+# An .shp file should be made by one single layer
+
+# Get the first layer in the file
+lyr = ds.GetLayer()
+
+# And from a layer the spatial object reference
+
+# Spatial reference
+sr = lyr.GetSpatialRef()
+
+# A spatial reference is not yet what we need, it
+# has to be used to get 
+
+wkt = sr.ExportToWkt()
+'GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AXIS["Latitude",NORTH],AXIS["Longitude",EAST],AUTHORITY["EPSG","4326"]]'
+
+```
+
+
+Also [QGis](https://dev.to/gisbox/5-useful-gis-shapefile-map-tools-283j) is
+quoted as able to read .shp. Is it possibile to devise a command
+line utility program based on QGis libraris that can extract the metadata we need?
+
 
 ## `.xls`
 
@@ -425,4 +535,6 @@ EdgeTech website, but an apparently EdgeTech created JSFDefs.h is available from
 [AVP-MOOS](https://github.com/d2snc/AVP-MOOS.git).  Within this repository you'll find
 [leitura_sonar.c](https://github.com/d2snc/AVP-MOOS/blob/master/legado/leitura_sonar.c),
 an example of reading data .jsf. In principle this might be a base from which we could
-build a Python extension (comments in the file are written in Portuguese)
+build a Python extension (comments in the file are written in Portuguese) or a C/C++
+command line program that can print the metadata of interest
+

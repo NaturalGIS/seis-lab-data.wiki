@@ -204,7 +204,7 @@ https://docs.safe.com/fme/2017.1/html/FME_Desktop_Documentation/FME_ReadersWrite
 
 The only utility I can could come up with is stored at the [ocvniciusnog repository](https://github.com/ocviniciusnog/mk-carisapi)
 on GitHub. This repo ships a series of python script that serve as a batch utility to run a **carisbatch** command that,
-to my understanding, is in the repo as a compiled Python file. As such this is an architecture os binary dependent file
+to my understanding, is in the repo as a compiled Python file. As such this is a binary os/architecture dependent file
 
 The requirements section is the README.md file explicitly refers to a Teledyne Caris Hips and Sips (with a valid license)
 product. So it's not clear to me how even how this stuff can be technically and legally run 

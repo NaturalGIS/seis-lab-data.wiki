@@ -531,10 +531,10 @@ specification can be found in this pdf document:
 https://www.edgetech.com/wp-content/uploads/2023/04/0023492_Rev_N.pdf
 
 The documentation refers to a jsfdefs.h C header that actually is not available from the
-EdgeTech website, but an apparently EdgeTech created JSFDefs.h is available from
+EdgeTech website, but an apparently EdgeTech produced JSFDefs.h file is available from
 [AVP-MOOS](https://github.com/d2snc/AVP-MOOS.git).  Within this repository you'll find
 [leitura_sonar.c](https://github.com/d2snc/AVP-MOOS/blob/master/legado/leitura_sonar.c),
-an example of reading data .jsf. In principle this might be a base from which we could
-build a Python extension (comments in the file are written in Portuguese) or a C/C++
-command line program that can print the metadata of interest
+an example of reading data from a .jsf file. In principle this might be a base from
+which we could build a Python extension (comments in the file are written in Portuguese)
+or a C/C++ command line program that can print the metadata of interest
 

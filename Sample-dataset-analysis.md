@@ -97,6 +97,8 @@ It will likely be beneficial if it is possible to add additional domain types, e
 - [kmall](#kmall)
 - [.shp](#shp)
 - [.xls](#xls)
+- [.jsf](#jsf)
+- [.segy](#segy)
 
 
 # SBP
@@ -256,10 +258,6 @@ row of the data set, moving from left to right. The Binary Raster File format
 can be imported using the Spatial or 3D Analyst extensions for ArcView™ 3.x or
 ArcGIS™. References: ArcView™ 3.2 Help System
 
-
-
-
-
 ## `.gdb`
 
 This format is used as:
@@ -277,16 +275,18 @@ This format is used as:
 
 ### Notes
 
-This format belongs to ESRI Arc Geodatabase Format family and to my understanding is
-actually a set of database files stored in a directory. The format should be readable with
-gdal's OpenFileGDB driver. This is in contrast with what stated in the
-[fileformat.com](https://docs.fileformat.com/database/gdb/) which claims "File GDB is ESRI
-proprietary format and its specifications are not available publicly. Due to this reason,
-the file format details for FIle GDB could not be documented anywhere other than some
-sources who have done it partially by reverse engineering". The reverse engineering
-project is available from
-[GitHub](https://github.com/rouault/dump_gdbtable/wiki/FGDB-Spec). But I guess if gdal can
-squeeze out of a gdb directory all we need to know we can get away with it
+This format belongs to ESRI Arc Geodatabase Format family and to my
+understanding is actually a set of database files stored in a directory. The
+format should be readable with gdal's OpenFileGDB driver. This is in contrast
+with what stated in the
+[fileformat.com](https://docs.fileformat.com/database/gdb/) which claims "File
+GDB is ESRI proprietary format and its specifications are not available
+publicly. Due to this reason, the file format details for FIle GDB could not be
+documented anywhere other than some sources who have done it partially by
+reverse engineering". The reverse engineering project is available from
+[GitHub](https://github.com/rouault/dump_gdbtable/wiki/FGDB-Spec). But I guess
+if gdal can squeeze out of a gdb directory all we need to know we can get away
+with it
 
 ## `.GeoTiff`
 
@@ -537,4 +537,56 @@ EdgeTech website, but an apparently EdgeTech produced JSFDefs.h file is availabl
 an example of reading data from a .jsf file. In principle this might be a base from
 which we could build a Python extension (comments in the file are written in Portuguese)
 or a C/C++ command line program that can print the metadata of interest
+
+
+## `.segy`
+
+is a standard file format used in the geophysical industry for recording digital
+seismic data. In essence, this model serves as a blueprint for what a SEG-Y file
+should look like.
+
+This format is used as 
+
+| dataset | stage | primary file | secondary file |
+| - | - | - | - |
+| | S1. Raw Data | | |
+
+
+ ### Notes
+
+The segy file structure was defined long ago (some sources quote 1973 other
+1975) and has an apparently simple structure.
+The text header obviously ships metadata crucial to a correct interpretation of
+the following sections but to my understanding there is no standard and any
+interpretation is application specific. My overall impression is that this is
+a format specification that helps to define other application/manufacturer
+specific data formats
+
+SEG-Y Revision 0:
+
+┌──────────────┐  ┌─────────────┐  ┌────────────────────┐        ┌────────────────────┐
+│ Textual File │  │ Binary File │  │       Trace 1      │        │       Trace N      │
+│ Header 3200B │─►│ Header 400B │─►│ Header 240B + Data │─ ... ─►│ Header 240B + Data │
+└──────────────┘  └─────────────┘  └────────────────────┘        └────────────────────┘
+
+ ### Python Defined Schema
+
+ The most complete information I could find is located at
+[readthedocs.io](https://segy.readthedocs.io/en/latest/data_models/file.html)
+and refers to a Python segy module that works as an helper to define SEG-Y data
+formats
+ 
+ In summary the key components are
+
+ 1. Quoting from the aforementioned source "**A Text File Header** that stores
+the information required to parse the textual file header of the SEG-Y file". It
+sounds quite a circular specification. I guess the information in this section 
+is instrumental to properly understanding the textual information in the
+following (Trace?) sections
+
+ 2. Application specific binary data
+
+ 3. Extended Text Header (not shown in the diagram above)
+
+ 4. Traces: traces are
 

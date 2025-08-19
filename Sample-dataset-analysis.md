@@ -496,11 +496,9 @@ wkt = sr.ExportToWkt()
 
 ```
 
-
 Also [QGis](https://dev.to/gisbox/5-useful-gis-shapefile-map-tools-283j) is
 quoted as able to read .shp. Is it possibile to devise a command
 line utility program based on QGis libraris that can extract the metadata we need?
-
 
 ## `.xls`
 
@@ -588,5 +586,10 @@ following (Trace?) sections
 
  3. Extended Text Header (not shown in the diagram above)
 
- 4. Traces: traces are
+ 4. Traces: traces are individual seismic traces
 
+[Segyio](https://github.com/equinor/segyio) is an actively maintained repository
+for reading/writing SEG-Y datasets, while
+[Segpy](https://pypi.org/project/segpy/) is a piece of sofware created by Sixty
+North, but it requires additional license if we want to redistribute it as part
+of our project. It can be installed calling `pip install segpy`

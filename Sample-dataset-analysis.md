@@ -117,9 +117,6 @@ It will likely be beneficial if it is possible to add additional domain types, e
 
 # CPT
 
-
-
-
 # File formats
 
 ## `HIPS Project`
@@ -563,11 +560,11 @@ specific data formats
 SEG-Y Revision 0:
 
 ```
-┌──────────┐  ┌────────┐  ┌───────────────┐        ┌──────────────┐
-│ Txt File │  │ Binary │  │   Trace 1     │        │   Trace N    │
-│ Header   │─►│ Header │─►│  Header 240B  │─ ... ─►│ Header 240B  │
-│ 3200B    |  | 400B   |  |  Data         |        |   Data       |
-└──────────┘  └────────┘  └───────────────┘        └──────────────┘
+┌──────────┐    ┌────────┐    ┌──────────────┐        ┌──────────────┐
+│ Txt File │    │ Binary │    │  Trace 1     │        │   Trace N    │
+│ Header   │───►│ Header │───►│ Header 240B  │─ ... ─►│ Header 240B  │
+│ 3200B    |    | 400B   |    |    Data      |        |    Data      |
+└──────────┘    └────────┘    └──────────────┘        └──────────────┘
 ```
  ### Python Defined Schema
 
@@ -590,11 +587,15 @@ following (Trace?) sections
 
  4. Traces: traces are individual seismic traces
 
+
+ ### Software
+
 [Segyio](https://github.com/equinor/segyio) is an actively maintained repository
-for reading/writing SEG-Y datasets, while
-[Segpy](https://pypi.org/project/segpy/) is a piece of sofware created by Sixty
+for reading/writing SEG-Y datasets. The [package documentation](https://segyio.readthedocs.io/en/stable/)
+is as well located on readthedocs.io.
+
+[Segpy](https://pypi.org/project/segpy/) is a piece of software created by Sixty
 North, but it requires additional license if we want to redistribute it as part
 of our project. It can be installed calling `pip install segpy`
-
 
 

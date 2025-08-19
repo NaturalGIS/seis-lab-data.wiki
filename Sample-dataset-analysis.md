@@ -562,11 +562,13 @@ specific data formats
 
 SEG-Y Revision 0:
 
-┌──────────────┐  ┌─────────────┐  ┌────────────────────┐        ┌────────────────────┐
-│ Textual File │  │ Binary File │  │       Trace 1      │        │       Trace N      │
-│ Header 3200B │─►│ Header 400B │─►│ Header 240B + Data │─ ... ─►│ Header 240B + Data │
-└──────────────┘  └─────────────┘  └────────────────────┘        └────────────────────┘
-
+```
+┌──────────┐  ┌────────┐  ┌───────────────┐        ┌──────────────┐
+│ Txt File │  │ Binary │  │   Trace 1     │        │   Trace N    │
+│ Header   │─►│ Header │─►│  Header 240B  │─ ... ─►│ Header 240B  │
+│ 3200B    |  | 400B   |  |  Data         |        |   Data       |
+└──────────┘  └────────┘  └───────────────┘        └──────────────┘
+```
  ### Python Defined Schema
 
  The most complete information I could find is located at
@@ -593,3 +595,6 @@ for reading/writing SEG-Y datasets, while
 [Segpy](https://pypi.org/project/segpy/) is a piece of sofware created by Sixty
 North, but it requires additional license if we want to redistribute it as part
 of our project. It can be installed calling `pip install segpy`
+
+
+

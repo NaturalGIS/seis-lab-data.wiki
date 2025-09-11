@@ -77,6 +77,7 @@ It will likely be beneficial if it is possible to add additional domain types, e
 - [kmall](#kmall)
 - [.shp](#shp)
 - [.xls](#xls)
+- [.p111](#p111)
 
 
 # MBES/BSK
@@ -86,6 +87,39 @@ It will likely be beneficial if it is possible to add additional domain types, e
 - **Data type:** C2. Backscatter
 - **Purpose of this data:** Multibeam echo sounder - backscatter data
 
+GDAL can read it natively since it should be a GEOTiff file
+```python
+from osgeo import gdal, osr
+
+# Open the file
+ds = gdal.Open("data_example/02_MBES_Example/MBES_BCKS/FIG-24-M001_Backscatter_RGB_4m.tif")
+
+# most metadata should be available off the shelf
+
+# Bands
+print(f"Number of bands: {ds.RasterCount}")
+for i in range(1, ds.RasterCount + 1):
+    band = ds.GetRasterBand(i)
+    print(f"Band {i}: dtype={gdal.GetDataTypeName(band.DataType)}")
+
+# GeoTransform
+gt = ds.GetGeoTransform()
+print("GeoTransform:", gt)
+# gt gives: (originX, pixelWidth, 0, originY, 0, pixelHeight)
+
+# Projection
+proj_wkt = ds.GetProjection()
+srs = osr.SpatialReference(wkt=proj_wkt)
+print("Projection (WKT):", proj_wkt)
+
+# Try to identify EPSG code
+srs.AutoIdentifyEPSG()
+print("Authority:", srs.GetAuthorityName(None))
+print("EPSG Code:", srs.GetAuthorityCode(None))
+
+# Metadata
+print("Metadata:", ds.GetMetadata())
+```
 ## Related file formats
 
 - [ascii (xyz)](#xyz)
@@ -536,9 +570,10 @@ or a C/C++ command line program that can print the metadata of interest
 
 ## `.segy`
 
-is a standard file format used in the geophysical industry for recording digital
-seismic data. In essence, this model serves as a blueprint for what a SEG-Y file
-should look like.
+is a standard file format used in the geophysical industry for recording
+digital seismic data. In essence, this model serves as a blueprint for what a
+SEG-Y file should look like. The latest standard revision is available from
+[lib.seg.org](https://library.seg.org/pb-assets/technical-standards/seg_y_rev2_0-mar2017-1686080998003.pdf)
 
 This format is used as 
 
@@ -598,4 +633,8 @@ is as well located on readthedocs.io.
 North, but it requires additional license if we want to redistribute it as part
 of our project. It can be installed calling `pip install segpy`
 
+# `.p111`
 
+ The P1/11 (P111) Geophysical position data exchange format. A [QGIS
+plugin](https://github.com/gsingh7/SeisPos_Import.git) exists to read such file
+format, I don't know how to harness this stuff for the IPMA project though.

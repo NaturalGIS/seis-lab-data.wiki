@@ -137,6 +137,12 @@ print("Metadata:", ds.GetMetadata())
 
 # SBP
 
+- **Acronym:** SBP
+- **Method type:** D1. Geophysical
+- **Data type:** C3. Seismic
+- **Purpose of this data:** Sub-bottom Profiling
+
+
 # S-UHRS
 
 # M-UHRS
